@@ -168,10 +168,16 @@ The exact meaning of :attr:`.index` depends on the selected artist:
 - For :class:`~matplotlib.container.Container`\s, :attr:`.index` is the index
   of the selected sub-artist.
 
-- For :class:`~matplotlib.collections.LineCollection`\s and
-  :class:`~matplotlib.collections.PathCollection`\s, :attr:`.index` is a pair:
-  the index of the selected line, and the index within the line, as defined
-  above.
+- For scatter plots created with :meth:`~matplotlib.axes.Axes.scatter`,
+  :attr:`.index` is the zero-based position of the point within the selected
+  artist's offsets. If separate scatter artists display different subsets,
+  use :attr:`.artist` to find the corresponding subset in point order before
+  indexing. It is not an index into the original data.
+
+- For :class:`~matplotlib.collections.LineCollection`\s and for
+  :class:`~matplotlib.collections.PathCollection`\s handled as paths rather than
+  as scatter points, :attr:`.index` is a pair: the index of the selected path
+  and the index within that path, as defined above.
 
 (Note that although `Selection` is implemented as a namedtuple, only the field
 names should be considered stable API.  The number and order of fields is
