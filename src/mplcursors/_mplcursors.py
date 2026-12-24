@@ -438,7 +438,7 @@ class Cursor:
                 ann.set_horizontalalignment(
                     {-1: "right", 0: "center", 1: "left"}[
                         np.sign(np.nan_to_num(ann.xyann[0]))])
-            if not user_set_ha:
+            if not user_set_va:
                 ann.set_verticalalignment(
                     {-1: "top", 0: "center", 1: "bottom"}[
                         np.sign(np.nan_to_num(ann.xyann[1]))])

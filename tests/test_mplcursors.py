@@ -530,6 +530,24 @@ def test_highlight(ax, plotter, remove_click_on_annotation):
         1 if plotter is Axes.scatter and not remove_click_on_annotation else 0)
 
 
+def test_callback_alignment(ax):
+    ax.plot([0, 1, 2])
+    cursor = mplcursors.cursor()
+    for kwargs, expected in [
+            ({}, ("left", "bottom")),
+            ({"ha": "right"}, ("right", "bottom")),
+            ({"va": "top"}, ("left", "top")),
+            ({"ha": "right", "va": "top"}, ("right", "top")),
+    ]:
+        cb = cursor.connect(
+            "add",
+            lambda sel: sel.annotation.set(position=(10, 10), **kwargs))
+        ann = cursor.select_at(ax, (1, 1)).annotation
+        assert (ann.get_ha(), ann.get_va()) == expected
+        cursor.disconnect("add", cb)
+        cursor.remove_selection(cursor.selections[0])
+
+
 def test_highlight_linecollection(ax):
     ax.eventplot([0, 1])
     cursor = mplcursors.cursor(highlight=True)
